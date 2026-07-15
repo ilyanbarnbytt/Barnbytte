@@ -1,351 +1,1054 @@
 <!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Barnbytte – köp och sälj begagnade barn- och babykläder enkelt." />
-  <title>Barnbytte – snart lansering</title>
-  <style>
-    :root {
-      --bg: #fffaf5;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #7c3aed;
-      --primary-dark: #6d28d9;
-      --accent: #f59e0b;
-      --border: #eadfd6;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Barnbytte – köp och sälj begagnade barn- och babykläder enkelt, tryggt och smidigt." />
+<title>Barnbytte – Köp & sälj begagnade barnkläder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf1e4;
+    --cream-2:#f1ead9;
+    --peach:#f9e8d2;
+    --blush:#f7e3dc;
+    --green-dark:#33482f;
+    --green:#4c6b46;
+    --sage:#7f9b74;
+    --green-pale:#dce8d4;
+    --terracotta:#e08a52;
+    --terra-dark:#c96f3c;
+    --white:#fffdf9;
+    --ink-soft:#5c6b57;
+    --shadow:0 14px 34px rgba(51,72,47,.12);
+  }
 
-    * { box-sizing: border-box; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, #fce7f3 0, transparent 35%),
-        radial-gradient(circle at top right, #ede9fe 0, transparent 35%),
-        var(--bg);
-      line-height: 1.5;
-    }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--green-dark);
+    font-family:'Nunito',sans-serif;
+    line-height:1.5;
+  }
 
-    .container {
-      width: min(1100px, calc(100% - 32px));
-      margin: 0 auto;
-    }
+  h1,h2,h3,.font-display{ font-family:'Baloo 2',sans-serif; }
+  .script{ font-family:'Caveat',cursive; }
 
-    header {
-      padding: 22px 0;
-    }
+  .wrap{ width:min(1180px,calc(100% - 32px)); margin:0 auto; }
 
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
 
-    .brand {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+  :focus-visible{ outline:3px solid var(--terracotta); outline-offset:2px; border-radius:8px; }
 
-    .brand span { color: var(--primary); }
+  /* ---------- TOP STRIP ---------- */
+  .topstrip{
+    background:var(--green-dark);
+    color:var(--cream);
+    text-align:center;
+    padding:9px 14px;
+    font-size:.85rem;
+    font-weight:800;
+  }
+  .topstrip a{ color:#f3c9a8; text-decoration:underline; text-underline-offset:3px; }
 
-    .nav-link {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,241,228,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1.5px solid var(--cream-2);
+  }
+  .header-inner{
+    display:flex; align-items:center; gap:14px;
+    padding:12px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:9px;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.35rem;
+    text-decoration:none; flex-shrink:0;
+  }
+  .logo-badge{
+    width:38px;height:38px;border-radius:50%;
+    border:2.5px solid var(--green);
+    display:grid;place-items:center;
+    background:var(--white); color:var(--green);
+    font-size:1.05rem; font-weight:800;
+  }
+  .search{
+    flex:1; display:flex; align-items:center; gap:8px;
+    background:var(--white);
+    border:2px solid var(--cream-2);
+    border-radius:999px;
+    padding:9px 16px;
+    min-width:0;
+  }
+  .search svg{ flex-shrink:0; }
+  .search input{
+    border:0; outline:0; background:transparent;
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:.95rem;
+    color:var(--green-dark); width:100%; min-width:0;
+  }
+  .search input::placeholder{ color:#a9b6a4; }
+  .header-actions{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  .icon-btn{
+    position:relative;
+    width:40px;height:40px;border-radius:50%;
+    border:1.5px solid var(--cream-2); background:var(--white);
+    display:grid;place-items:center; cursor:pointer; font-size:1.05rem;
+    text-decoration:none;
+  }
+  .fav-count{
+    position:absolute; top:-4px; right:-4px;
+    min-width:18px;height:18px;border-radius:9px;
+    background:var(--terracotta); color:#fff;
+    font-size:.68rem; font-weight:800;
+    display:grid;place-items:center; padding:0 4px;
+  }
 
-    .hero {
-      padding: 58px 0 38px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 42px;
-    }
+  /* ---------- CHIP ROWS ---------- */
+  .chiprows{ padding:12px 0 4px; }
+  .chiprow{
+    display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px;
+    scrollbar-width:none;
+  }
+  .chiprow::-webkit-scrollbar{ display:none; }
+  .chiprow-label{
+    font-size:.78rem; font-weight:800; color:var(--ink-soft);
+    align-self:center; flex-shrink:0; margin-right:2px;
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .chip{
+    border:1.5px solid var(--cream-2);
+    background:var(--white);
+    color:var(--green-dark);
+    padding:8px 15px;
+    border-radius:999px;
+    font-size:.88rem; font-weight:800;
+    cursor:pointer; white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{ border-color:var(--sage); }
+  .chip.is-active{
+    background:var(--green); border-color:var(--green); color:var(--white);
+  }
+  .chip--size.is-active{ background:var(--terracotta); border-color:var(--terracotta); }
 
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 11px;
-      background: #ede9fe;
-      color: var(--primary-dark);
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+  /* ---------- PROMO BANNER ---------- */
+  .promo{
+    margin:10px 0 22px;
+    background:linear-gradient(120deg,var(--green) 0%,var(--green-dark) 100%);
+    color:var(--cream);
+    border-radius:26px;
+    padding:30px 28px;
+    display:grid; grid-template-columns:1.25fr .75fr;
+    gap:26px; align-items:center;
+    position:relative; overflow:hidden;
+  }
+  .promo::after{
+    content:""; position:absolute; right:-70px; top:-70px;
+    width:220px;height:220px;border-radius:50%;
+    background:rgba(224,138,82,.28);
+  }
+  .promo h1{
+    margin:0 0 8px;
+    font-size:clamp(1.7rem,4.2vw,2.6rem);
+    line-height:1.06; color:var(--white);
+  }
+  .promo h1 .accent{ color:#f3c9a8; }
+  .promo p{ margin:0 0 18px; color:#d5e2cd; font-weight:600; max-width:480px; }
+  .promo-badges{ display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; font-size:.82rem; font-weight:800; color:#cddcc7; }
 
-    h1 {
-      margin: 18px 0 16px;
-      font-size: clamp(2.4rem, 6vw, 5.2rem);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
-    }
+  .signup{ display:flex; gap:10px; flex-wrap:wrap; max-width:480px; position:relative; z-index:2; }
+  .signup input[type="email"]{
+    flex:1; min-width:180px;
+    padding:14px 16px;
+    border:2px solid transparent;
+    border-radius:13px;
+    font-size:1rem; font-family:'Nunito',sans-serif; font-weight:700;
+    background:var(--white); color:var(--green-dark);
+  }
+  .signup input::placeholder{ color:#a9b6a4; font-weight:600; }
+  .btn{
+    border:0; border-radius:13px;
+    padding:14px 22px;
+    font-size:1rem; font-weight:800; font-family:'Baloo 2',sans-serif;
+    background:var(--terracotta); color:var(--white);
+    cursor:pointer;
+    transition:transform .12s,background .15s;
+  }
+  .btn:hover{ background:var(--terra-dark); transform:translateY(-1px); }
+  .btn:disabled{ opacity:.6; cursor:wait; }
+  .msg{ display:none; margin-top:12px; padding:12px 15px; border-radius:12px; font-weight:800; max-width:480px; position:relative; z-index:2; }
+  .msg--ok{ background:var(--green-pale); color:var(--green-dark); }
+  .msg--err{ background:#fbe4de; color:#9a3b21; }
 
-    .lead {
-      font-size: 1.18rem;
-      color: var(--muted);
-      max-width: 620px;
-    }
+  .promo-art{
+    position:relative; z-index:2;
+    text-align:center;
+  }
+  .promo-art svg{ width:min(210px,80%); height:auto; filter:drop-shadow(0 14px 24px rgba(0,0,0,.18)); }
+  .promo-script{
+    margin:8px 0 0;
+    font-size:1.35rem; color:#f3c9a8;
+  }
 
-    .signup {
-      margin-top: 26px;
-      display: flex;
-      gap: 10px;
-      max-width: 560px;
-    }
+  /* ---------- GRID ---------- */
+  .grid-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin:8px 0 10px;
+  }
+  .grid-head h2{ margin:0; font-size:1.45rem; }
+  .grid-count{ font-size:.9rem; font-weight:800; color:var(--ink-soft); }
 
-    input[type="email"] {
-      flex: 1;
-      min-width: 0;
-      padding: 15px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 1rem;
-      background: white;
-    }
+  .demo-note{
+    font-size:.82rem; font-weight:700; color:var(--ink-soft);
+    background:var(--cream-2);
+    border-radius:10px; padding:9px 13px;
+    display:inline-flex; gap:8px; align-items:center;
+    margin:0 0 16px;
+  }
 
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 15px 20px;
-      font-size: 1rem;
-      font-weight: 800;
-      background: var(--primary);
-      color: white;
-      cursor: pointer;
-    }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
 
-    button:hover { background: var(--primary-dark); }
+  .card{
+    background:var(--white);
+    border-radius:18px;
+    overflow:hidden;
+    border:1.5px solid var(--cream-2);
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:flex; flex-direction:column;
+    text-align:left; padding:0;
+    color:inherit;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); }
 
-    .note {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+  .p-img{
+    position:relative;
+    aspect-ratio:1/1;
+    display:grid; place-items:center;
+    padding:14px;
+  }
+  .p-img svg{ width:78%; height:78%; }
+  .bg-a{ background:#e9f0e2; }
+  .bg-b{ background:var(--blush); }
+  .bg-c{ background:var(--peach); }
+  .bg-d{ background:var(--cream-2); }
 
-    .mockup {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(56, 34, 84, 0.14);
-      transform: rotate(2deg);
-    }
+  .heart{
+    position:absolute; top:10px; right:10px;
+    width:34px;height:34px;border-radius:50%;
+    border:0; background:var(--white);
+    display:grid;place-items:center;
+    cursor:pointer; font-size:.95rem;
+    box-shadow:0 3px 10px rgba(51,72,47,.14);
+    color:#c4cfc0;
+    transition:transform .12s;
+  }
+  .heart:hover{ transform:scale(1.1); }
+  .heart.is-fav{ color:var(--terracotta); }
 
-    .mockup-card {
-      border-radius: 18px;
-      padding: 22px;
-      background: linear-gradient(145deg, #fdf2f8, #ede9fe);
-    }
+  .cond{
+    position:absolute; left:10px; bottom:10px;
+    background:var(--white);
+    font-size:.7rem; font-weight:800;
+    padding:5px 9px; border-radius:999px;
+    color:var(--green);
+  }
 
-    .clothes {
-      font-size: 4rem;
-      text-align: center;
-      padding: 18px 0;
-    }
+  .p-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px; flex:1; }
+  .p-name{ font-weight:800; font-size:.95rem; line-height:1.25; }
+  .p-meta{ font-size:.8rem; color:var(--ink-soft); font-weight:700; }
+  .p-price{ margin-top:auto; padding-top:6px; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.08rem; color:var(--terra-dark); }
 
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: white;
-      padding: 14px;
-      border-radius: 14px;
-      margin-top: 12px;
-    }
+  .empty{
+    display:none;
+    text-align:center; padding:48px 20px;
+    font-weight:800; color:var(--ink-soft);
+  }
+  .empty .big{ font-size:2rem; display:block; margin-bottom:8px; }
 
-    .price {
-      font-weight: 900;
-      color: var(--primary-dark);
-    }
+  /* ---------- HOW ---------- */
+  .how{ padding:46px 0 10px; }
+  .how h2{ margin:0 0 20px; font-size:clamp(1.5rem,3.2vw,2.1rem); }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .step{
+    background:var(--white); border:1.5px solid var(--cream-2);
+    border-radius:20px; padding:22px 20px;
+  }
+  .step-icon{
+    width:46px;height:46px;border-radius:14px;
+    display:grid;place-items:center;font-size:1.35rem;
+    margin-bottom:13px; background:var(--green-pale);
+  }
+  .step:nth-child(2) .step-icon{ background:var(--blush); }
+  .step:nth-child(3) .step-icon{ background:var(--peach); }
+  .step h3{ margin:0 0 6px; font-size:1.05rem; }
+  .step p{ margin:0; font-size:.92rem; color:var(--ink-soft); font-weight:600; }
 
-    section {
-      padding: 44px 0;
-    }
+  /* ---------- CTA ---------- */
+  .cta{
+    margin:36px 0 14px;
+    background:var(--white);
+    border:2px dashed var(--sage);
+    border-radius:26px;
+    padding:38px 28px;
+    text-align:center;
+  }
+  .cta h2{ margin:0 0 8px; font-size:clamp(1.5rem,3.4vw,2.2rem); }
+  .cta p{ margin:0 auto 20px; max-width:460px; color:var(--ink-soft); font-weight:600; }
+  .cta .signup{ justify-content:center; margin:0 auto; }
+  .cta .msg{ margin-left:auto; margin-right:auto; }
+  .cta .signup input[type="email"]{ border-color:var(--cream-2); }
 
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      letter-spacing: -0.035em;
-      margin: 0 0 20px;
-    }
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:34px;
+    background:var(--green-dark);
+    color:#cddcc7;
+    padding:40px 0 26px;
+  }
+  .foot-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr;
+    gap:28px; margin-bottom:28px;
+  }
+  .foot-grid h4{
+    margin:0 0 10px; color:var(--white);
+    font-family:'Baloo 2',sans-serif; font-size:1.02rem;
+  }
+  .foot-grid p{ margin:0; font-size:.9rem; font-weight:600; }
+  .foot-links{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .foot-links button, .foot-links a{
+    background:none;border:0;padding:0;
+    color:#cddcc7; font-size:.9rem; font-weight:700;
+    cursor:pointer; text-decoration:none; text-align:left;
+    font-family:'Nunito',sans-serif;
+  }
+  .foot-links button:hover, .foot-links a:hover{ color:var(--white); }
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);
+    padding-top:18px; font-size:.82rem; font-weight:700;
+    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+  /* ---------- MODAL ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(51,72,47,.45);
+    display:none; align-items:flex-end; justify-content:center;
+  }
+  .modal-backdrop.is-open{ display:flex; }
+  .modal{
+    background:var(--cream);
+    width:min(520px,100%);
+    max-height:92vh; overflow-y:auto;
+    border-radius:24px 24px 0 0;
+    padding:22px 22px 28px;
+    position:relative;
+  }
+  @media (min-width:560px){
+    .modal-backdrop{ align-items:center; padding:20px; }
+    .modal{ border-radius:24px; }
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px;
+    width:38px;height:38px;border-radius:50%;
+    border:0; background:var(--white);
+    font-size:1.05rem; cursor:pointer;
+    box-shadow:0 3px 10px rgba(51,72,47,.14);
+  }
+  .modal-img{
+    border-radius:18px; aspect-ratio:16/10;
+    display:grid; place-items:center; margin-bottom:16px;
+  }
+  .modal-img svg{ height:82%; width:auto; }
+  .modal h3{ margin:0 0 4px; font-size:1.35rem; }
+  .m-price{ font-family:'Baloo 2',sans-serif; font-size:1.5rem; font-weight:800; color:var(--terra-dark); }
+  .m-meta{ display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+  .m-chip{
+    background:var(--white); border:1.5px solid var(--cream-2);
+    font-size:.78rem; font-weight:800; padding:6px 11px; border-radius:999px;
+  }
+  .m-seller{
+    display:flex; align-items:center; gap:10px;
+    background:var(--white); border-radius:14px; padding:12px 14px;
+    margin:16px 0; font-weight:800; font-size:.92rem;
+  }
+  .m-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--green-pale); color:var(--green);
+    display:grid;place-items:center;
+    font-family:'Baloo 2',sans-serif; font-weight:800;
+  }
+  .m-note{
+    background:var(--peach);
+    border-radius:14px; padding:14px 16px;
+    font-size:.9rem; font-weight:700; color:#7a5a33;
+    margin-bottom:14px;
+  }
 
-    .step {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .step-number {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      font-weight: 900;
-      margin-bottom: 14px;
-    }
-
-    .step h3 { margin: 0 0 8px; }
-
-    .cta {
-      margin: 38px 0 60px;
-      border-radius: 26px;
-      padding: 34px;
-      text-align: center;
-      background: #1f2937;
-      color: white;
-    }
-
-    .cta p { color: #d1d5db; }
-
-    footer {
-      padding: 28px 0 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .success {
-      display: none;
-      margin-top: 14px;
-      padding: 13px 15px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      border-radius: 12px;
-      max-width: 560px;
-      font-weight: 700;
-    }
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 30px;
-      }
-
-      .mockup { transform: none; }
-
-      .steps { grid-template-columns: 1fr; }
-
-      .signup {
-        flex-direction: column;
-      }
-
-      button { width: 100%; }
-    }
-  </style>
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .grid{ grid-template-columns:repeat(3,1fr); }
+    .promo{ grid-template-columns:1fr; }
+    .promo-art{ display:none; }
+  }
+  @media (max-width:680px){
+    .grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
+    .steps{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .header-inner{ flex-wrap:wrap; }
+    .search{ order:3; width:100%; flex:auto; }
+    .signup{ flex-direction:column; }
+    .signup input[type="email"], .btn{ width:100%; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <nav>
-        <div class="brand">Barn<span>bytte</span></div>
-        <a class="nav-link" href="#sa-fungerar-det">Så fungerar det</a>
-      </nav>
+
+<div class="topstrip">
+  🚀 Barnbytte lanseras snart – <a href="#cta">skriv upp dig</a> så får du besked först av alla
+</div>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-badge">B</span> Barnbytte
+    </a>
+    <div class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7f9b74" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16.5 16.5"/></svg>
+      <input id="search-input" type="search" placeholder="Sök: overall, klänning, stl 74 …" aria-label="Sök bland plagg" />
     </div>
-  </header>
+    <div class="header-actions">
+      <button class="icon-btn" id="fav-btn" aria-label="Dina sparade favoriter" title="Favoriter">
+        ♥
+        <span class="fav-count" id="fav-count" hidden>0</span>
+      </button>
+      <a class="icon-btn" href="https://www.instagram.com/barnbytte" target="_blank" rel="noopener" aria-label="Barnbytte på Instagram" title="@barnbytte">📷</a>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <div class="container">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Snart lansering</div>
-          <h1>Barnkläder får ett nytt liv.</h1>
-          <p class="lead">
-            Köp och sälj begagnade barn- och babykläder enkelt, tryggt och smidigt.
-            Barnbytte samlar allt på ett ställe.
-          </p>
+<main id="top">
+  <div class="wrap chiprows">
+    <div class="chiprow" role="group" aria-label="Kategorier">
+      <button class="chip chip--cat is-active" data-cat="alla">Alla</button>
+      <button class="chip chip--cat" data-cat="trojor">Tröjor</button>
+      <button class="chip chip--cat" data-cat="byxor">Byxor</button>
+      <button class="chip chip--cat" data-cat="klanningar">Klänningar</button>
+      <button class="chip chip--cat" data-cat="overaller">Overaller</button>
+      <button class="chip chip--cat" data-cat="ytterklader">Ytterkläder</button>
+      <button class="chip chip--cat" data-cat="accessoarer">Accessoarer</button>
+      <button class="chip chip--cat" data-cat="skor">Skor</button>
+      <button class="chip chip--cat" data-cat="paket">Klädpaket</button>
+    </div>
+    <div class="chiprow" role="group" aria-label="Storlekar">
+      <span class="chiprow-label">Storlek</span>
+      <button class="chip chip--size is-active" data-size="alla">Alla</button>
+      <button class="chip chip--size" data-size="50-56">50–56</button>
+      <button class="chip chip--size" data-size="62-68">62–68</button>
+      <button class="chip chip--size" data-size="74-80">74–80</button>
+      <button class="chip chip--size" data-size="86-92">86–92</button>
+      <button class="chip chip--size" data-size="98-104">98–104</button>
+      <button class="chip chip--size" data-size="skor">Skor 20–26</button>
+    </div>
+  </div>
 
-          <form class="signup" id="signup-form">
-            <input id="email" type="email" placeholder="din@email.se" required />
-            <button type="submit">Skriv upp mig</button>
+  <div class="wrap">
+    <section class="promo" aria-label="Om Barnbytte">
+      <div>
+        <h1>Barnkläder får <span class="accent">ett nytt hem.</span></h1>
+        <p>Köp och sälj begagnade barn- och babykläder – enkelt, tryggt och byggt för föräldrar. Skriv upp dig så säger vi till när vi öppnar.</p>
+        <div class="signup-block">
+          <form class="signup js-signup">
+            <input name="email" type="email" placeholder="din@email.se" required aria-label="Din e-postadress" />
+            <button type="submit" class="btn js-submit">Skriv upp mig</button>
           </form>
-          <div class="success" id="success-message">
-            Tack! Du är med på intresselistan.
-          </div>
-          <p class="note">Ingen spam. Bara information när Barnbytte öppnar.</p>
+          <div class="msg msg--ok" role="status">Tack! Du är med på intresselistan 💚</div>
+          <div class="msg msg--err" role="alert">Hoppsan, något gick fel – testa igen om en stund.</div>
         </div>
-
-        <div class="mockup" aria-label="Exempel på en annons">
-          <div class="mockup-card">
-            <div class="clothes">🧸👕🍼</div>
-            <strong>Klädpaket, storlek 62</strong>
-            <p>Fint skick · 8 plagg · snabb frakt</p>
-            <div class="price-row">
-              <span>Begagnat och kontrollerat</span>
-              <span class="price">149 kr</span>
-            </div>
-          </div>
+        <div class="promo-badges">
+          <span>💚 Second hand</span><span>👶 För föräldrar</span><span>🔒 Tryggt &amp; enkelt</span>
         </div>
-      </section>
+      </div>
+      <div class="promo-art" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <path d="M25 55 L14 50 L30 45 Z" fill="#b98a5f"/>
+          <path d="M75 55 L86 50 L70 45 Z" fill="#b98a5f"/>
+          <rect x="34" y="22" width="32" height="9" rx="4.5" fill="#f0c4b8"/>
+          <rect x="32" y="30" width="36" height="9" rx="4.5" fill="#7f9b74"/>
+          <rect x="30" y="38" width="40" height="9" rx="4.5" fill="#e08a52"/>
+          <polygon points="25,55 75,55 70,45 30,45" fill="#d8b48e"/>
+          <rect x="25" y="55" width="50" height="26" rx="3" fill="#c89a6f"/>
+          <circle cx="50" cy="67" r="7" fill="#fffdf9" opacity=".9"/>
+          <path d="M50 70 l-3.4 -3.2 a2.3 2.3 0 1 1 3.4 -2.3 a2.3 2.3 0 1 1 3.4 2.3 z" fill="#e08a52"/>
+        </svg>
+        <p class="promo-script script">Bra för barn. Bra för plånboken. Bättre för planeten ♡</p>
+      </div>
+    </section>
 
-      <section id="sa-fungerar-det">
-        <h2>Så är tanken att det ska fungera</h2>
-        <div class="steps">
-          <article class="step">
-            <div class="step-number">1</div>
-            <h3>Lägg upp kläder</h3>
-            <p>Ta bilder, välj storlek och skriv några enkla uppgifter.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">2</div>
-            <h3>Nå en köpare</h3>
-            <p>Köpare hittar rätt plagg genom storlek, kategori och skick.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">3</div>
-            <h3>Skicka tryggt</h3>
-            <p>Betalning och frakt ska bli tydliga och enkla för båda parter.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="cta">
-        <h2>Hjälp oss bygga Sveriges smidigaste marknadsplats för barnkläder.</h2>
-        <p>Skriv upp dig och bli en av de första som testar tjänsten.</p>
-      </section>
+    <div class="grid-head">
+      <h2>Plagg som letar nya ägare</h2>
+      <span class="grid-count" id="grid-count"></span>
     </div>
-  </main>
+    <p class="demo-note">✨ Förhandsvisning – så här kommer annonserna se ut. Riktiga plagg dyker upp när Barnbytte öppnar!</p>
 
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Barnbytte · barnbytte.se
+    <div class="grid" id="grid">
+
+      <button class="card" data-cat="trojor" data-size="74-80" data-name="randig stickad tröja stl 74" data-price="45 kr" data-cond="Fint skick" data-title="Randig stickad tröja" data-sizetxt="Stl 74" data-seller="Emma · Uppsala">
+        <span class="p-img bg-a">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="10" y="38" width="20" height="32" rx="9" fill="#4c6b46"/>
+            <rect x="70" y="38" width="20" height="32" rx="9" fill="#4c6b46"/>
+            <rect x="26" y="32" width="48" height="52" rx="12" fill="#fffdf9"/>
+            <rect x="28" y="44" width="44" height="7" rx="3.5" fill="#4c6b46"/>
+            <rect x="28" y="56" width="44" height="7" rx="3.5" fill="#4c6b46"/>
+            <rect x="28" y="68" width="44" height="7" rx="3.5" fill="#4c6b46"/>
+            <rect x="37" y="27" width="26" height="9" rx="4.5" fill="#33482f"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Fint skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Randig stickad tröja</span>
+          <span class="p-meta">Stl 74 · Emma, Uppsala</span>
+          <span class="p-price">45 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="overaller" data-size="86-92" data-name="vinteroverall stl 86 vinter overall" data-price="120 kr" data-cond="Mycket bra skick" data-title="Vinteroverall" data-sizetxt="Stl 86" data-seller="Sara · Göteborg">
+        <span class="p-img bg-c">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="26" r="12" fill="#4c6b46"/>
+            <circle cx="50" cy="27" r="6" fill="#dce8d4"/>
+            <rect x="30" y="30" width="40" height="42" rx="12" fill="#4c6b46"/>
+            <rect x="30" y="58" width="17" height="28" rx="8" fill="#4c6b46"/>
+            <rect x="53" y="58" width="17" height="28" rx="8" fill="#4c6b46"/>
+            <path d="M32 42 H68 M32 52 H68" stroke="#33482f" stroke-width="2" opacity=".55" fill="none"/>
+            <path d="M50 32 V56" stroke="#dce8d4" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="30" y="80" width="17" height="7" rx="3.5" fill="#33482f"/>
+            <rect x="53" y="80" width="17" height="7" rx="3.5" fill="#33482f"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Mycket bra skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Vinteroverall</span>
+          <span class="p-meta">Stl 86 · Sara, Göteborg</span>
+          <span class="p-price">120 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="klanningar" data-size="86-92" data-name="blommig klänning stl 92" data-price="60 kr" data-cond="Nyskick" data-title="Blommig klänning" data-sizetxt="Stl 92" data-seller="Amina · Malmö">
+        <span class="p-img bg-d">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="38" y="24" width="5" height="12" rx="2.5" fill="#c96f3c"/>
+            <rect x="57" y="24" width="5" height="12" rx="2.5" fill="#c96f3c"/>
+            <rect x="34" y="32" width="32" height="18" rx="7" fill="#f0c4b8"/>
+            <path d="M36 50 L64 50 L70 80 Q71 86 64 86 L36 86 Q29 86 30 80 Z" fill="#f0c4b8"/>
+            <rect x="34" y="46" width="32" height="7" rx="3.5" fill="#c96f3c"/>
+            <circle cx="42" cy="66" r="3.2" fill="#fffdf9"/><circle cx="42" cy="66" r="1.2" fill="#e08a52"/>
+            <circle cx="58" cy="72" r="3.2" fill="#fffdf9"/><circle cx="58" cy="72" r="1.2" fill="#e08a52"/>
+            <circle cx="50" cy="60" r="3.2" fill="#fffdf9"/><circle cx="50" cy="60" r="1.2" fill="#e08a52"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Nyskick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Blommig klänning</span>
+          <span class="p-meta">Stl 92 · Amina, Malmö</span>
+          <span class="p-price">60 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="byxor" data-size="74-80" data-name="mjukisbyxor 2-pack stl 80 byxor" data-price="50 kr" data-cond="Bra skick" data-title="Mjukisbyxor, 2-pack" data-sizetxt="Stl 80" data-seller="Johanna · Luleå">
+        <span class="p-img bg-b">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="30" y="28" width="40" height="11" rx="5" fill="#6f8a64"/>
+            <rect x="30" y="34" width="17" height="50" rx="8" fill="#7f9b74"/>
+            <rect x="53" y="34" width="17" height="50" rx="8" fill="#7f9b74"/>
+            <rect x="30" y="77" width="17" height="7" rx="3.5" fill="#6f8a64"/>
+            <rect x="53" y="77" width="17" height="7" rx="3.5" fill="#6f8a64"/>
+            <path d="M46 33 L44 41 M54 33 L56 41" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Bra skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Mjukisbyxor, 2-pack</span>
+          <span class="p-meta">Stl 80 · Johanna, Luleå</span>
+          <span class="p-price">50 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="trojor" data-size="62-68" data-name="body 5-pack stl 62 bodies" data-price="70 kr" data-cond="Fint skick" data-title="Body, 5-pack" data-sizetxt="Stl 62" data-seller="Linnea · Örebro">
+        <span class="p-img bg-c">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="14" y="34" width="18" height="14" rx="7" fill="#f6dcbf"/>
+            <rect x="68" y="34" width="18" height="14" rx="7" fill="#f6dcbf"/>
+            <rect x="30" y="30" width="40" height="34" rx="10" fill="#fffdf9"/>
+            <path d="M42 30 Q50 38 58 30" stroke="#e08a52" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M36 60 L64 60 Q64 73 50 78 Q36 73 36 60 Z" fill="#fffdf9"/>
+            <circle cx="44" cy="70" r="1.7" fill="#e08a52"/>
+            <circle cx="50" cy="72.5" r="1.7" fill="#e08a52"/>
+            <circle cx="56" cy="70" r="1.7" fill="#e08a52"/>
+            <rect x="60" y="18" width="24" height="15" rx="7.5" fill="#e08a52"/>
+            <text x="72" y="29" font-size="10.5" fill="#fffdf9" text-anchor="middle" font-weight="700" font-family="Nunito, sans-serif">×5</text>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Fint skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Body, 5-pack</span>
+          <span class="p-meta">Stl 62 · Linnea, Örebro</span>
+          <span class="p-price">70 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="accessoarer" data-size="50-56" data-name="mössa och vantar stl 48 50 accessoarer" data-price="35 kr" data-cond="Nyskick" data-title="Mössa &amp; vantar" data-sizetxt="Stl 48/50" data-seller="Fatima · Stockholm">
+        <span class="p-img bg-a">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="38" cy="23" r="6.5" fill="#e08a52"/>
+            <path d="M20 58 Q20 29 38 29 Q56 29 56 58 Z" fill="#4c6b46"/>
+            <rect x="18" y="56" width="40" height="12" rx="6" fill="#33482f"/>
+            <circle cx="28" cy="62" r="1.8" fill="#fffdf9"/>
+            <circle cx="38" cy="62" r="1.8" fill="#fffdf9"/>
+            <circle cx="48" cy="62" r="1.8" fill="#fffdf9"/>
+            <path d="M66 48 Q66 34 76 34 Q86 34 86 48 L86 60 Q86 68 79 68 L73 68 Q66 68 66 60 Z" fill="#e08a52"/>
+            <circle cx="65" cy="55" r="5" fill="#e08a52"/>
+            <rect x="67" y="66" width="17" height="9" rx="4.5" fill="#c96f3c"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Nyskick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Mössa &amp; vantar</span>
+          <span class="p-meta">Stl 48/50 · Fatima, Stockholm</span>
+          <span class="p-price">35 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="ytterklader" data-size="98-104" data-name="regnjacka stl 98 regn jacka ytterkläder" data-price="95 kr" data-cond="Bra skick" data-title="Regnjacka" data-sizetxt="Stl 98" data-seller="Moa · Umeå">
+        <span class="p-img bg-d">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M16 16 q4 6 0 9 q-4 -3 0 -9" fill="#7f9b74"/>
+            <path d="M84 22 q4 6 0 9 q-4 -3 0 -9" fill="#7f9b74"/>
+            <path d="M22 74 q4 6 0 9 q-4 -3 0 -9" fill="#7f9b74"/>
+            <circle cx="50" cy="25" r="11" fill="#e08a52"/>
+            <circle cx="50" cy="26" r="5" fill="#f9e8d2"/>
+            <rect x="15" y="34" width="16" height="30" rx="8" fill="#e08a52"/>
+            <rect x="69" y="34" width="16" height="30" rx="8" fill="#e08a52"/>
+            <rect x="29" y="29" width="42" height="46" rx="12" fill="#e08a52"/>
+            <path d="M50 31 V72" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="35" y="57" width="10" height="6" rx="3" fill="#c96f3c"/>
+            <rect x="55" y="57" width="10" height="6" rx="3" fill="#c96f3c"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Bra skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Regnjacka</span>
+          <span class="p-meta">Stl 98 · Moa, Umeå</span>
+          <span class="p-price">95 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="trojor" data-size="74-80" data-name="stickad kofta stl 74" data-price="65 kr" data-cond="Fint skick" data-title="Stickad kofta" data-sizetxt="Stl 74" data-seller="Elin · Västerås">
+        <span class="p-img bg-b">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="10" y="38" width="20" height="32" rx="9" fill="#7f9b74"/>
+            <rect x="70" y="38" width="20" height="32" rx="9" fill="#7f9b74"/>
+            <rect x="26" y="32" width="48" height="52" rx="12" fill="#7f9b74"/>
+            <path d="M34 38 V78 M40 38 V78 M60 38 V78 M66 38 V78" stroke="#fffdf9" stroke-width="1.6" opacity=".3"/>
+            <rect x="47" y="32" width="6" height="52" fill="#6f8a64"/>
+            <circle cx="50" cy="42" r="2.3" fill="#fffdf9"/>
+            <circle cx="50" cy="54" r="2.3" fill="#fffdf9"/>
+            <circle cx="50" cy="66" r="2.3" fill="#fffdf9"/>
+            <rect x="36" y="27" width="28" height="8" rx="4" fill="#6f8a64"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Fint skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Stickad kofta</span>
+          <span class="p-meta">Stl 74 · Elin, Västerås</span>
+          <span class="p-price">65 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="skor" data-size="skor" data-name="gummistövlar stl 24 skor stövlar" data-price="80 kr" data-cond="Bra skick" data-title="Gummistövlar" data-sizetxt="Stl 24" data-seller="Hanna · Linköping">
+        <span class="p-img bg-a">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M52 30 h15 v30 q9 2 11 8 q2 7 -5 7 h-21 z" fill="#5d7f55"/>
+            <rect x="52" y="30" width="15" height="6" rx="3" fill="#3f5a39"/>
+            <rect x="50" y="72" width="30" height="5" rx="2.5" fill="#2b3d28"/>
+            <path d="M27 30 h15 v30 q9 2 11 8 q2 7 -5 7 h-21 z" fill="#4c6b46"/>
+            <rect x="27" y="30" width="15" height="6" rx="3" fill="#33482f"/>
+            <rect x="25" y="72" width="30" height="5" rx="2.5" fill="#33482f"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Bra skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Gummistövlar</span>
+          <span class="p-meta">Stl 24 · Hanna, Linköping</span>
+          <span class="p-price">80 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="overaller" data-size="62-68" data-name="sovoverall pyjamas stl 68" data-price="40 kr" data-cond="Fint skick" data-title="Sovoverall" data-sizetxt="Stl 68" data-seller="Sofia · Karlstad">
+        <span class="p-img bg-c">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="42" y="21" width="16" height="8" rx="4" fill="#dce8d4"/>
+            <rect x="17" y="30" width="17" height="12" rx="6" fill="#fffdf9"/>
+            <rect x="66" y="30" width="17" height="12" rx="6" fill="#fffdf9"/>
+            <rect x="32" y="26" width="36" height="40" rx="11" fill="#fffdf9"/>
+            <rect x="32" y="58" width="15" height="22" rx="6" fill="#fffdf9"/>
+            <rect x="53" y="58" width="15" height="22" rx="6" fill="#fffdf9"/>
+            <rect x="24" y="76" width="23" height="10" rx="5" fill="#fffdf9"/>
+            <rect x="53" y="76" width="23" height="10" rx="5" fill="#fffdf9"/>
+            <path d="M50 30 V56" stroke="#7f9b74" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="41" cy="37" r="2" fill="#7f9b74"/><circle cx="59" cy="42" r="2" fill="#7f9b74"/>
+            <circle cx="44" cy="50" r="2" fill="#7f9b74"/><circle cx="57" cy="55" r="2" fill="#7f9b74"/>
+            <circle cx="38" cy="62" r="2" fill="#7f9b74"/><circle cx="62" cy="64" r="2" fill="#7f9b74"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Fint skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Sovoverall</span>
+          <span class="p-meta">Stl 68 · Sofia, Karlstad</span>
+          <span class="p-price">40 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="paket" data-size="62-68" data-name="klädpaket 8 plagg stl 62 paket" data-price="149 kr" data-cond="Blandat fint" data-title="Klädpaket, 8 plagg" data-sizetxt="Stl 62" data-seller="Ida · Borås">
+        <span class="p-img bg-d">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M25 55 L14 50 L30 45 Z" fill="#b98a5f"/>
+            <path d="M75 55 L86 50 L70 45 Z" fill="#b98a5f"/>
+            <rect x="34" y="22" width="32" height="9" rx="4.5" fill="#f0c4b8"/>
+            <rect x="32" y="30" width="36" height="9" rx="4.5" fill="#7f9b74"/>
+            <rect x="30" y="38" width="40" height="9" rx="4.5" fill="#e08a52"/>
+            <polygon points="25,55 75,55 70,45 30,45" fill="#d8b48e"/>
+            <rect x="25" y="55" width="50" height="26" rx="3" fill="#c89a6f"/>
+            <circle cx="72" cy="30" r="7" fill="#fffdf9"/>
+            <path d="M72 33 l-3 -2.8 a2 2 0 1 1 3 -2 a2 2 0 1 1 3 2 z" fill="#e08a52"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Blandat fint</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Klädpaket, 8 plagg</span>
+          <span class="p-meta">Stl 62 · Ida, Borås</span>
+          <span class="p-price">149 kr</span>
+        </span>
+      </button>
+
+      <button class="card" data-cat="byxor" data-size="98-104" data-name="jeans stl 104 byxor" data-price="55 kr" data-cond="Fint skick" data-title="Jeans" data-sizetxt="Stl 104" data-seller="Nora · Eskilstuna">
+        <span class="p-img bg-b">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="31" y="27" width="38" height="10" rx="4" fill="#4f6a58"/>
+            <rect x="31" y="33" width="16" height="50" rx="7" fill="#64806e"/>
+            <rect x="53" y="33" width="16" height="50" rx="7" fill="#64806e"/>
+            <rect x="31" y="76" width="16" height="7" rx="3.5" fill="#4f6a58"/>
+            <rect x="53" y="76" width="16" height="7" rx="3.5" fill="#4f6a58"/>
+            <path d="M35 35 V72" stroke="#f6dcbf" stroke-width="1.4" stroke-dasharray="3 3" opacity=".85"/>
+            <path d="M65 35 V72" stroke="#f6dcbf" stroke-width="1.4" stroke-dasharray="3 3" opacity=".85"/>
+            <path d="M33 39 q6 4 12 0 M55 39 q6 4 12 0" stroke="#f6dcbf" stroke-width="1.4" fill="none" opacity=".85"/>
+          </svg>
+          <span class="heart" role="button" tabindex="0" aria-label="Spara som favorit">♥</span>
+          <span class="cond">Fint skick</span>
+        </span>
+        <span class="p-body">
+          <span class="p-name">Jeans</span>
+          <span class="p-meta">Stl 104 · Nora, Eskilstuna</span>
+          <span class="p-price">55 kr</span>
+        </span>
+      </button>
+
     </div>
-  </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    <div class="empty" id="empty">
+      <span class="big">🧺</span>
+      Inga plagg matchade – prova en annan storlek eller kategori 💚
+    </div>
+  </div>
 
-    document.getElementById("signup-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const email = document.getElementById("email").value.trim();
+  <section class="how">
+    <div class="wrap">
+      <h2>Så funkar Barnbytte</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="step-icon">📸</div>
+          <h3>Lägg upp på en minut</h3>
+          <p>Ta bilder, välj storlek och skick. Klart – annonsen är ute medan kaffet fortfarande är varmt.</p>
+        </article>
+        <article class="step">
+          <div class="step-icon">🔎</div>
+          <h3>Hitta rätt direkt</h3>
+          <p>Filtrera på storlek, kategori och skick. Ingen ändlös scrollning i röriga grupper.</p>
+        </article>
+        <article class="step">
+          <div class="step-icon">🤝</div>
+          <h3>Byt tryggt</h3>
+          <p>Tydliga villkor för betalning och frakt, så både köpare och säljare känner sig lugna.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      if (!email) return;
+  <div class="wrap">
+    <section class="cta" id="cta">
+      <h2>Bli en av de första på Barnbytte 🚀</h2>
+      <p>Skriv upp dig så mejlar vi dig när vi öppnar – de första som anmäler sig får testa före alla andra.</p>
+      <div class="signup-block">
+        <form class="signup js-signup">
+          <input name="email" type="email" placeholder="din@email.se" required aria-label="Din e-postadress" />
+          <button type="submit" class="btn js-submit">Skriv upp mig</button>
+        </form>
+        <div class="msg msg--ok" role="status">Tack! Du är med på intresselistan 💚</div>
+        <div class="msg msg--err" role="alert">Hoppsan, något gick fel – testa igen om en stund.</div>
+      </div>
+    </section>
+  </div>
+</main>
 
-      // Första testversionen: sparar e-post lokalt i webbläsaren.
-      // Byt senare till en riktig tjänst, exempelvis ett formulärverktyg eller en databas.
-      const saved = JSON.parse(localStorage.getItem("barnbytte_intresse") || "[]");
-      saved.push({ email, createdAt: new Date().toISOString() });
-      localStorage.setItem("barnbytte_intresse", JSON.stringify(saved));
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Barn<span style="color:#f3c9a8">bytte</span></h4>
+        <p>Sveriges mysigaste marknadsplats för begagnade barnkläder. Bra för barn, plånboken och planeten. Lanseras snart!</p>
+      </div>
+      <div>
+        <h4>Kategorier</h4>
+        <ul class="foot-links">
+          <li><button data-footcat="trojor">Tröjor</button></li>
+          <li><button data-footcat="byxor">Byxor</button></li>
+          <li><button data-footcat="overaller">Overaller</button></li>
+          <li><button data-footcat="paket">Klädpaket</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hitta oss</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.instagram.com/barnbytte" target="_blank" rel="noopener">📷 @barnbytte på Instagram</a></li>
+          <li><a href="mailto:barnbytte@gmail.com">✉️ barnbytte@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Barnbytte · barnbytte.se</span>
+      <span class="script" style="font-size:1.15rem;color:#f3c9a8;">Barnkläder får ett nytt liv ♡</span>
+    </div>
+  </div>
+</footer>
 
-      document.getElementById("success-message").style.display = "block";
-      document.getElementById("email").value = "";
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" id="modal-close" aria-label="Stäng">✕</button>
+    <div class="modal-img" id="m-img"></div>
+    <h3 id="m-title"></h3>
+    <div class="m-price" id="m-price"></div>
+    <div class="m-meta">
+      <span class="m-chip" id="m-size"></span>
+      <span class="m-chip" id="m-cond"></span>
+    </div>
+    <div class="m-seller">
+      <span class="m-avatar" id="m-avatar"></span>
+      <span id="m-seller"></span>
+    </div>
+    <div class="m-note">
+      ✨ Det här är en exempelannons. Barnbytte har inte öppnat än – skriv upp dig så säger vi till när riktiga plagg finns här!
+    </div>
+    <div class="signup-block">
+      <form class="signup js-signup">
+        <input name="email" type="email" placeholder="din@email.se" required aria-label="Din e-postadress" />
+        <button type="submit" class="btn js-submit">Meddela mig vid lansering</button>
+      </form>
+      <div class="msg msg--ok" role="status">Tack! Du är med på intresselistan 💚</div>
+      <div class="msg msg--err" role="alert">Hoppsan, något gick fel – testa igen om en stund.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- SIGNUP (Formspree) ---------- */
+  var ENDPOINT = "https://formspree.io/f/mvzezroz";
+
+  document.querySelectorAll(".js-signup").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var block = form.closest(".signup-block");
+      var ok = block.querySelector(".msg--ok");
+      var err = block.querySelector(".msg--err");
+      var btn = form.querySelector(".js-submit");
+      var input = form.querySelector('input[name="email"]');
+      if (!input.value.trim()) return;
+
+      ok.style.display = "none";
+      err.style.display = "none";
+      btn.disabled = true;
+      var oldTxt = btn.textContent;
+      btn.textContent = "Skickar…";
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      })
+        .then(function (res) {
+          if (res.ok) { ok.style.display = "block"; input.value = ""; }
+          else { err.style.display = "block"; }
+        })
+        .catch(function () { err.style.display = "block"; })
+        .finally(function () {
+          btn.disabled = false;
+          btn.textContent = oldTxt;
+        });
     });
-  </script>
+  });
+
+  /* ---------- FILTER + SEARCH ---------- */
+  var state = { cat: "alla", size: "alla", q: "" };
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var countEl = document.getElementById("grid-count");
+  var emptyEl = document.getElementById("empty");
+
+  function applyFilters() {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var okCat = state.cat === "alla" || card.dataset.cat === state.cat;
+      var okSize = state.size === "alla" || card.dataset.size === state.size;
+      var okQ = !state.q || card.dataset.name.indexOf(state.q) !== -1;
+      var show = okCat && okSize && okQ;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    countEl.textContent = visible === cards.length
+      ? cards.length + " plagg"
+      : "Visar " + visible + " av " + cards.length;
+    emptyEl.style.display = visible === 0 ? "block" : "none";
+  }
+
+  document.querySelectorAll(".chip--cat").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".chip--cat").forEach(function (c) { c.classList.remove("is-active"); });
+      chip.classList.add("is-active");
+      state.cat = chip.dataset.cat;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll(".chip--size").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll(".chip--size").forEach(function (c) { c.classList.remove("is-active"); });
+      chip.classList.add("is-active");
+      state.size = chip.dataset.size;
+      applyFilters();
+    });
+  });
+
+  document.getElementById("search-input").addEventListener("input", function (e) {
+    state.q = e.target.value.trim().toLowerCase();
+    applyFilters();
+  });
+
+  document.querySelectorAll("[data-footcat]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var cat = link.dataset.footcat;
+      var chip = document.querySelector('.chip--cat[data-cat="' + cat + '"]');
+      if (chip) chip.click();
+      document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  applyFilters();
+
+  /* ---------- FAVORITES ---------- */
+  var favCount = 0;
+  var favBadge = document.getElementById("fav-count");
+
+  function toggleFav(heart) {
+    heart.classList.toggle("is-fav");
+    favCount += heart.classList.contains("is-fav") ? 1 : -1;
+    favBadge.textContent = favCount;
+    favBadge.hidden = favCount === 0;
+  }
+
+  document.querySelectorAll(".heart").forEach(function (heart) {
+    heart.addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleFav(heart);
+    });
+    heart.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFav(heart);
+      }
+    });
+  });
+
+  document.getElementById("fav-btn").addEventListener("click", function () {
+    alert(favCount === 0
+      ? "Du har inga sparade favoriter än – tryck på hjärtat på ett plagg! 💚"
+      : "Du har " + favCount + " sparade favoriter. Snart kan du se dem samlade här!");
+  });
+
+  /* ---------- MODAL ---------- */
+  var backdrop = document.getElementById("modal-backdrop");
+  var lastFocus = null;
+
+  function openModal(card) {
+    lastFocus = card;
+    var imgWrap = card.querySelector(".p-img");
+    var svg = imgWrap.querySelector("svg");
+    var bgClass = "";
+    imgWrap.classList.forEach(function (c) { if (c.indexOf("bg-") === 0) bgClass = c; });
+    var mImg = document.getElementById("m-img");
+    mImg.className = "modal-img " + bgClass;
+    mImg.innerHTML = svg.outerHTML;
+    document.getElementById("m-title").textContent = card.dataset.title;
+    document.getElementById("m-price").textContent = card.dataset.price;
+    document.getElementById("m-size").textContent = card.dataset.sizetxt;
+    document.getElementById("m-cond").textContent = card.dataset.cond;
+    document.getElementById("m-seller").textContent = card.dataset.seller;
+    document.getElementById("m-avatar").textContent = card.dataset.seller.charAt(0);
+    backdrop.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modal-close").focus();
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("is-open");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () { openModal(card); });
+  });
+
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && backdrop.classList.contains("is-open")) closeModal();
+  });
+</script>
 </body>
 </html>
