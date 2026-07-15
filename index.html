@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Barnbytte – köp och sälj begagnade barn- och babykläder enkelt." />
+  <title>Barnbytte – snart lansering</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --accent: #f59e0b;
+      --border: #eadfd6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #fce7f3 0, transparent 35%),
+        radial-gradient(circle at top right, #ede9fe 0, transparent 35%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--primary); }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 58px 0 38px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 11px;
+      background: #ede9fe;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .lead {
+      font-size: 1.18rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .signup {
+      margin-top: 26px;
+      display: flex;
+      gap: 10px;
+      max-width: 560px;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-dark); }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .mockup {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(56, 34, 84, 0.14);
+      transform: rotate(2deg);
+    }
+
+    .mockup-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(145deg, #fdf2f8, #ede9fe);
+    }
+
+    .clothes {
+      font-size: 4rem;
+      text-align: center;
+      padding: 18px 0;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .price {
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.035em;
+      margin: 0 0 20px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step h3 { margin: 0 0 8px; }
+
+    .cta {
+      margin: 38px 0 60px;
+      border-radius: 26px;
+      padding: 34px;
+      text-align: center;
+      background: #1f2937;
+      color: white;
+    }
+
+    .cta p { color: #d1d5db; }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      max-width: 560px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 30px;
+      }
+
+      .mockup { transform: none; }
+
+      .steps { grid-template-columns: 1fr; }
+
+      .signup {
+        flex-direction: column;
+      }
+
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Barn<span>bytte</span></div>
+        <a class="nav-link" href="#sa-fungerar-det">Så fungerar det</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Snart lansering</div>
+          <h1>Barnkläder får ett nytt liv.</h1>
+          <p class="lead">
+            Köp och sälj begagnade barn- och babykläder enkelt, tryggt och smidigt.
+            Barnbytte samlar allt på ett ställe.
+          </p>
+
+          <form class="signup" id="signup-form">
+            <input id="email" type="email" placeholder="din@email.se" required />
+            <button type="submit">Skriv upp mig</button>
+          </form>
+          <div class="success" id="success-message">
+            Tack! Du är med på intresselistan.
+          </div>
+          <p class="note">Ingen spam. Bara information när Barnbytte öppnar.</p>
+        </div>
+
+        <div class="mockup" aria-label="Exempel på en annons">
+          <div class="mockup-card">
+            <div class="clothes">🧸👕🍼</div>
+            <strong>Klädpaket, storlek 62</strong>
+            <p>Fint skick · 8 plagg · snabb frakt</p>
+            <div class="price-row">
+              <span>Begagnat och kontrollerat</span>
+              <span class="price">149 kr</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sa-fungerar-det">
+        <h2>Så är tanken att det ska fungera</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Lägg upp kläder</h3>
+            <p>Ta bilder, välj storlek och skriv några enkla uppgifter.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Nå en köpare</h3>
+            <p>Köpare hittar rätt plagg genom storlek, kategori och skick.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Skicka tryggt</h3>
+            <p>Betalning och frakt ska bli tydliga och enkla för båda parter.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2>Hjälp oss bygga Sveriges smidigaste marknadsplats för barnkläder.</h2>
+        <p>Skriv upp dig och bli en av de första som testar tjänsten.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Barnbytte · barnbytte.se
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("signup-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+
+      if (!email) return;
+
+      // Första testversionen: sparar e-post lokalt i webbläsaren.
+      // Byt senare till en riktig tjänst, exempelvis ett formulärverktyg eller en databas.
+      const saved = JSON.parse(localStorage.getItem("barnbytte_intresse") || "[]");
+      saved.push({ email, createdAt: new Date().toISOString() });
+      localStorage.setItem("barnbytte_intresse", JSON.stringify(saved));
+
+      document.getElementById("success-message").style.display = "block";
+      document.getElementById("email").value = "";
+    });
+  </script>
+</body>
+</html>
